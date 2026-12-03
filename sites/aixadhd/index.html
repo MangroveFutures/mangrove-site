@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-lib-a11y="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -25,6 +25,7 @@
   --ink:#15191c; --soft:#40474b; --falcon:#9f2a12;
   --line:rgba(21,25,28,.2); --strong:rgba(21,25,28,.45); --on-falcon:#f1f2ef;
 }}
+@media (prefers-contrast:more){:root{--soft:var(--ink);--line:var(--strong)}.pic .tangle path{opacity:1}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--mid)}
 body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);overflow-x:hidden;
@@ -74,6 +75,12 @@ h2{font-family:"Newsreader",Georgia,serif;font-weight:300;font-variation-setting
 section p{margin:0 0 .9rem;max-width:46ch;text-wrap:pretty}
 section p:last-child{margin-bottom:0}
 .soft{color:var(--soft)}
+.steps{list-style:none;counter-reset:s;margin:0 0 1rem;padding:0;max-width:46ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;padding:.7rem 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:"Newsreader",Georgia,serif;font-variation-settings:"opsz" 36;font-size:1.25rem;line-height:1.35;color:var(--falcon)}
+.slot{border:1px dashed var(--strong);padding:1rem 1.1rem;color:var(--soft);font-style:normal}
+.slot-note{font-size:.9rem;color:var(--soft)}
 
 .cta{display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:.7rem 1.3rem;margin-top:.4rem;
   background:var(--falcon);color:var(--on-falcon);text-decoration:none;font-weight:600;font-size:1.05rem;border-radius:2px}
@@ -91,7 +98,7 @@ footer a{color:var(--ink)}
 
 <div class="wrap">
 <h1>Systems and tools are a massive part of the problem. <em>Not you.</em></h1>
-<p class="lead">If you do all the jobs at once, you have probably been handed tools built for someone else's head. <span>Several inboxes. A Drive where nothing can be found. Admin that only grows. That is a design fault, and it can be fixed.</span></p>
+<p class="lead">If you do all the jobs at once, you have been handed tools built for someone else's head. <span>Several inboxes. A Drive where nothing can be found. Admin that only grows. That is a design fault, and it can be fixed.</span></p>
 
 <figure class="pic">
 <svg viewBox="0 0 640 150" role="img" aria-label="A tangle of lines on the left resolves into one calm line on the right.">
@@ -118,14 +125,26 @@ footer a{color:var(--ink)}
 
 <section aria-labelledby="h-do">
 <h2 id="h-do">What we do</h2>
-<div><p>We start by mapping you and your mess. Then we design a system around how you actually think, with AI doing the heavy lifting. Coaching, consulting and system design.</p>
-<p>For organisations, Canary Diagnostics reads team friction as an early signal that the system needs redesigning, not the people.</p></div>
+<div><ol class="steps">
+<li>We map you and your mess: the inboxes, the files, the tools, the way your work really runs.</li>
+<li>We design a system around how you actually think.</li>
+<li>AI does the remembering, the filing and the finding. You keep the deciding.</li>
+</ol>
+<p class="soft">Coaching, consulting and system design, for you or your small team.</p>
+<p>For organisations: when people keep hitting the same friction, we read it as a sign the system needs redesigning, not the people.</p></div>
+</section>
+
+<!-- SLOT FOR ROSIE: replace the text inside .slot with her own words, then delete the .slot-note line and the "slot" class. Not to be written by an agent. -->
+<section aria-labelledby="h-behind">
+<h2 id="h-behind">Who is behind it</h2>
+<div><p class="slot">[Rosie's own words go here: who she is and why she built this.]</p>
+<p class="slot-note">Placeholder for Rosie. Remove this section if she would rather leave it out. Do not publish with this showing.</p></div>
 </section>
 
 <section aria-labelledby="h-hello">
 <h2 id="h-hello">Say hello</h2>
 <div><p>Come and talk. No preparation needed.</p>
-<a class="cta" href="mailto:info@mangrove.org.uk?subject=aixadhd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13zM1.5 3.5 8 9l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Write to us</a>
+<a class="cta" href="mailto:info@mangrove.org.uk?subject=aixadhd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v9h-13zM1.5 3.5 8 9l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Tell us about your mess</a>
 <span class="addr">info@mangrove.org.uk</span></div>
 </section>
 </main>
