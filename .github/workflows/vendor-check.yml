@@ -23,3 +23,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: node scripts/sync-ripple.mjs --check
       - run: node --test scripts/*.test.mjs
+      # Placeholder text such as "Preview slot" must never be on a live page (mangrove-site#49, F2).
+      - run: node scripts/check-no-placeholder.mjs .
