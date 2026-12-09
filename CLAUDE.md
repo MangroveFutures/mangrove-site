@@ -15,7 +15,7 @@ This file holds pointers only. Decisions live in the files below — read them, 
 - Plans and work tracking: `MangroveFutures/epoch` issues — site epic is epoch#667
 - What the site is, who it's for, how it's built: private, in `MangroveFutures/home` `websites/foundation/` (moved 29 Oct 2026)
 - Design: `home` `websites/foundation/03-design-brief.md` and `design-system/` here
-- Site itself: `index.html`. Internal documents are not kept here (the whole repository is public and GitHub Pages serves every file not listed in `exclude` in `_config.yml`). PRDs, copy source text, design records, drafts and notes live in `home` `websites/mangrove-site/internal/` (`prds/`, `copy/`, `design-records/`; Rosie, 9 Dec 2026: "keep info on website in home not a public repo!"). This repository holds only what is published.
+- Site itself: `index.html`. Internal documents are not kept here (the whole repository is public and GitHub Pages serves every file not listed in `exclude` in `_config.yml`). PRDs, copy source text, design records, drafts and notes live in `home` `websites/mangrove-site/internal/` (`prds/`, `copy/`, `design-records/`; Rosie, 9 Dec 2026: "keep info on website in home not a public repo!"). This repository holds only what is published. A page names its design record with `<meta name="design-record" content="home:websites/mangrove-site/internal/design-records/<file>.md">`; the design check (`scripts/design_hook.py` in home) refuses a `design/records/...` path here, and `settings/design-record-homes.json` in home lists the mapped repositories (home#2850).
 
 ## Working rules
 - Don't change the Boids hero without discussion with Rosie.
