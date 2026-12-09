@@ -5,7 +5,10 @@ exclude:
   - CLAUDE.md
   - README.md
   - design-system
+  - design
   - docs
+  # Build and test scripts are not part of the site (found live on 9 Dec 2026, mangrove-site#49).
+  - scripts
   - .editorconfig
   - .github
   - .gitignore
