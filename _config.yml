@@ -5,6 +5,7 @@ exclude:
   - CLAUDE.md
   - README.md
   - design-system
+  - docs
   - .editorconfig
   - .github
   - .gitignore
