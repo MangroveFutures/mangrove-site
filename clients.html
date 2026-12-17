@@ -161,9 +161,15 @@ html.no-js .hint,html.no-gl .hint{display:none;}
   font-size:1.45rem;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5rem;}
 .leaf p{margin:0 0 .75rem;color:var(--ink-soft);font-size:.95rem;line-height:1.5;}
 .leaf p.credit{margin:-.25rem 0 .7rem;color:var(--ink);font-size:.9rem;font-weight:500;letter-spacing:.005em;}
+.along-top{margin:0 0 1rem;}
+.how-h{font:600 .9rem/1.3 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;margin:.4rem 0 .5rem;padding-top:.8rem;border-top:1px solid var(--line);}
 .how{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;margin:0 0 .9rem;font-size:.9rem;line-height:1.4;}
 .how dt{color:var(--ink);white-space:nowrap;font-weight:500;}
 .how dd{margin:0;color:var(--ink-soft);}
+.places{margin:-.4rem 0 .9rem;padding:0 0 0 1.6rem;columns:2;column-gap:1.2rem;font-size:.86rem;line-height:1.45;color:var(--ink-soft);}
+.places li{break-inside:avoid;}
+.places li::marker{color:var(--ink);font-weight:600;}
+@media (max-width:22rem){.places{columns:1;}}
 kbd{display:inline-block;min-width:1.5em;padding:.05em .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
   font:500 .82rem/1.3 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;text-align:center;color:var(--ink);}
 .along{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:560;text-decoration:underline;
@@ -171,7 +177,7 @@ kbd{display:inline-block;min-width:1.5em;padding:.05em .35em;border:1px solid va
 .along svg{width:14px;height:14px;transition:transform .2s ease;}
 .along:hover svg{transform:translateX(3px);}
 @media (prefers-reduced-motion:reduce){.along svg{transition:none;}}
-@media (max-width:30rem){body{overflow-y:auto;}}
+body{overflow-x:hidden;overflow-y:auto;}   /* the preview card can be taller than a laptop screen */
 </style>
 <!-- lib-a11y v1 css start -->
 <style id="lib-a11y-css">
@@ -313,20 +319,27 @@ html[data-lib-a11y-layout="card"] .lib-a11y-panel{inset:0;margin:auto;width:min(
       <h2 id="h-preview">Gallery preview</h2>
       <p class="credit">Collision Unknown &times; &Oslash;Lali &times; Rock Badger</p>
       <p>Access a 3D build of the venue exhibition space. Use a desktop for the best experience.</p>
+      <p class="pw">The preview has its own password, which we share with you.</p>
+      <a class="along along-top" href="https://collision-artotel-preview.rosie-2af.workers.dev/">Open the preview
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <h3 class="how-h">Moving around</h3>
       <dl class="how" aria-label="How to move around">
         <dt><kbd>W</kbd> <kbd>S</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>walk forward and back</dd>
         <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>step sideways</dd>
         <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>turn</dd>
         <dt>Drag the mouse</dt><dd>look around</dd>
+        <dt>Click a ring</dt><dd>go to that place on the floor</dd>
+        <dt>Click the floor</dt><dd>walk there</dd>
         <dt><kbd>Shift</kbd></dt><dd>run</dd>
-        <dt><kbd>M</kbd></dt><dd>doll&rsquo;s house, from above</dd>
+        <dt><kbd>M</kbd></dt><dd>doll&rsquo;s house, from above; click a ring or the floor to step in</dd>
         <dt><kbd>+</kbd> <kbd>&minus;</kbd></dt><dd>zoom</dd>
-        <dt><kbd>1</kbd> to <kbd>9</kbd></dt><dd>jump to a place to stand</dd>
+        <dt><kbd>1</kbd> to <kbd>9</kbd></dt><dd>jump to a place:</dd>
       </dl>
-      <p><b>Settings</b>, top left: the film, the look of the room, the crowd and the cinema seats. The bar at the bottom plays the film.</p>
-      <p>It asks for a password, which we share with you.</p>
-      <a class="along" href="https://collision-artotel-preview.rosie-2af.workers.dev/">Open the preview
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ol class="places" aria-label="Places, by number key">
+        <li>foot of the stairs</li><li>centre</li><li>by the bar</li><li>facing the stairs</li><li>far end</li><li>cinema door</li><li>inside the cinema door</li><li>front of the stage</li><li>back row</li>
+      </ol>
+      <p>On a phone: drag to look; tap a ring to go there, or the floor to walk there.</p>
+      <p><b>Settings</b>, top left: the film, the look of the room, the crowd and the cinema seats. The room starts empty; add people from Settings. The bar at the bottom plays the film.</p>
     </section>
     </div>
     <p class="hint"><span class="live-note">Throw a pebble: click or tap the water.</span><span class="still-note">A still pond, with the rings of three pebbles caught part way out.</span></p>
