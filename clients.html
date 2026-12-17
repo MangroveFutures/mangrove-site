@@ -156,10 +156,15 @@ html.no-js .hint,html.no-gl .hint{display:none;}
 /* A second, smaller leaf: the gallery preview (17 Dec 2026). It drifts beside the sign-in card on a wide screen
    and below it on a phone. Quieter than sign-in: no filled button, one underlined line. */
 .leaves{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(1rem,3vw,2rem);}
-.card.leaf{max-width:21rem;padding:clamp(1.1rem,3vw,1.5rem);border-radius:14px;}
+.card.leaf{max-width:25rem;padding:clamp(1.1rem,3vw,1.5rem);border-radius:14px;}
 .leaf h2{font-family:"Newsreader",Georgia,serif;font-weight:340;font-variation-settings:"opsz" 36;
   font-size:1.45rem;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5rem;}
-.leaf p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.95rem;line-height:1.5;}
+.leaf p{margin:0 0 .75rem;color:var(--ink-soft);font-size:.95rem;line-height:1.5;}
+.how{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;margin:0 0 .9rem;font-size:.9rem;line-height:1.4;}
+.how dt{color:var(--ink);white-space:nowrap;font-weight:500;}
+.how dd{margin:0;color:var(--ink-soft);}
+kbd{display:inline-block;min-width:1.5em;padding:.05em .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+  font:500 .82rem/1.3 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;text-align:center;color:var(--ink);}
 .along{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:560;text-decoration:underline;
   text-decoration-thickness:1px;text-underline-offset:.25em;}
 .along svg{width:14px;height:14px;transition:transform .2s ease;}
@@ -305,7 +310,19 @@ html[data-lib-a11y-layout="card"] .lib-a11y-panel{inset:0;margin:auto;width:min(
     </section>
     <section class="card leaf" aria-labelledby="h-preview" data-pond-ignore>
       <h2 id="h-preview">Gallery preview</h2>
-      <p>A private walk through an exhibition space in 3D, made in our studio. It opens with the key we sent you.</p>
+      <p>Access a 3D build of the venue exhibition space. Use a desktop for the best experience.</p>
+      <dl class="how" aria-label="How to move around">
+        <dt><kbd>W</kbd> <kbd>S</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>walk forward and back</dd>
+        <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>step sideways</dd>
+        <dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>turn</dd>
+        <dt>Drag the mouse</dt><dd>look around</dd>
+        <dt><kbd>Shift</kbd></dt><dd>run</dd>
+        <dt><kbd>M</kbd></dt><dd>doll&rsquo;s house, from above</dd>
+        <dt><kbd>+</kbd> <kbd>&minus;</kbd></dt><dd>zoom</dd>
+        <dt><kbd>1</kbd> to <kbd>9</kbd></dt><dd>jump to a place to stand</dd>
+      </dl>
+      <p><b>Settings</b>, top left: the film, the look of the room, the crowd and the cinema seats. The bar at the bottom plays the film.</p>
+      <p>It asks for a password, which we share with you.</p>
       <a class="along" href="https://collision-artotel-preview.rosie-2af.workers.dev/">Open the preview
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </section>
