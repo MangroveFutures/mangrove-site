@@ -1,0 +1,8 @@
+{
+  // aixadhd.com holding page: a Worker with static assets and no script (ORG-0043, same pattern as mangrove-site).
+  // Deploy: cd sites/aixadhd && wrangler deploy. Only index.html and fonts/ are uploaded (see .assetsignore).
+  "name": "aixadhd",
+  "compatibility_date": "2026-10-09",
+  "workers_dev": true,
+  "assets": { "directory": "." }
+}
