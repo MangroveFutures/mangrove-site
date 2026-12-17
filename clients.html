@@ -153,6 +153,19 @@ h1{font-family:"Newsreader",Georgia,serif;font-weight:300;font-variation-setting
 html.no-js .hint,html.no-gl .hint{display:none;}
 @media (prefers-reduced-motion:reduce){.go{transition:none;}}
 [data-lib-contrast="more"]{--ink-soft:var(--ink);--card:var(--sky-top);}
+/* A second, smaller leaf: the gallery preview (17 Dec 2026). It drifts beside the sign-in card on a wide screen
+   and below it on a phone. Quieter than sign-in: no filled button, one underlined line. */
+.leaves{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(1rem,3vw,2rem);}
+.card.leaf{max-width:21rem;padding:clamp(1.1rem,3vw,1.5rem);border-radius:14px;}
+.leaf h2{font-family:"Newsreader",Georgia,serif;font-weight:340;font-variation-settings:"opsz" 36;
+  font-size:1.45rem;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5rem;}
+.leaf p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.95rem;line-height:1.5;}
+.along{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:560;text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.25em;}
+.along svg{width:14px;height:14px;transition:transform .2s ease;}
+.along:hover svg{transform:translateX(3px);}
+@media (prefers-reduced-motion:reduce){.along svg{transition:none;}}
+@media (max-width:30rem){body{overflow-y:auto;}}
 </style>
 <!-- lib-a11y v1 css start -->
 <style id="lib-a11y-css">
@@ -280,6 +293,7 @@ html[data-lib-a11y-layout="card"] .lib-a11y-panel{inset:0;margin:auto;width:min(
   </header>
 
   <main class="wrap">
+    <div class="leaves">
     <section class="card" aria-labelledby="h-signin" data-pond-ignore>
       <h1 id="h-signin">Client sign-in</h1>
       <p class="lede">Your project space is private. Sign in with the email address we invited, and we will send you a one-time code. There is no password to remember.</p>
@@ -289,6 +303,13 @@ html[data-lib-a11y-layout="card"] .lib-a11y-panel{inset:0;margin:auto;width:min(
       </a>
       <p class="small">No invitation yet? Write to <a href="mailto:info@mangrove.org.uk">info@mangrove.org.uk</a>.</p>
     </section>
+    <section class="card leaf" aria-labelledby="h-preview" data-pond-ignore>
+      <h2 id="h-preview">Gallery preview</h2>
+      <p>A private walk through an exhibition space in 3D, made in our studio. It opens with the key we sent you.</p>
+      <a class="along" href="https://collision-artotel-preview.rosie-2af.workers.dev/">Open the preview
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+    </div>
     <p class="hint"><span class="live-note">Throw a pebble: click or tap the water.</span><span class="still-note">A still pond, with the rings of three pebbles caught part way out.</span></p>
   </main>
 </div>
